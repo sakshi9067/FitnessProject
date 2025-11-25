@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .workout-container {
+    position: relative;
+    padding: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .workout-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("{{ url_for('static', filename='images/fit.jpg') }}") center/cover no-repeat;
+    z-index: -1;
+  }
+
+  .workout-log {
+    width: 100%;
+    background: rgba(222, 108, 108, 0.85);
+    border-radius: 8px;
+    padding: 10px;
+  }
+</style>
+
+<div class="workout-container">
+  <h2>Workout History</h2>
+
+  {% if workouts %}
+  <table class="workout-log">
+    <form method="POST" action="/add">
+    <thead>
+      <tr>
+        <div class="form group">
+          <label for="date">Date:</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <th>Date</th>
+        <th>Activity</th>
+        <th>Duration (min)</th>
+        <th>Calories</th>
+        <th>Notes</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in workouts %}
+      <tr>
+        <td>{{ w['date'] }}</td>
+        <td>{{ w['activity'] }}</td>
+        <td>{{ w['duration'] }}</td>
+        <td>{{ w['calories'] }}</td>
+        <td>{{ w['notes'] }}</td>
+        <td>
+          <form action="{{ url_for('delete', id=w['id']) }}" method="post" onsubmit="return confirm('Delete this workout?')">
+            <button type="submit">🗑️</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>
+    No workouts logged yet.
+    <a href="{{ url_for('add') }}">Add your first workout!</a>
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

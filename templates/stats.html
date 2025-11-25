@@ -1,0 +1,39 @@
+{% extends "base.html" %} {% block content %}
+<h2>Workout Stats</h2>
+
+{% if dates %}
+<canvas id="chart" width="600" height="300"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('chart').getContext('2d');
+  new Chart(ctx, {
+      type: 'line',
+      data: {
+          labels: {{ dates|tojson }},
+          datasets: [
+              {
+                  label: 'Duration (min)',
+                  data: {{ minutes|tojson }},
+                  borderColor: 'blue',
+                  fill: false
+              },
+              {
+                  label: 'Calories',
+                  data: {{ calories|tojson }},
+                  borderColor: 'orange',
+                  fill: false
+              }
+          ]
+      },
+      options: {
+          responsive: true,
+          scales: {
+              y: { beginAtZero: true }
+          }
+      }
+  });
+</script>
+{% else %}
+<p>No data available yet. Log some workouts first!</p>
+{% endif %} {% endblock %}

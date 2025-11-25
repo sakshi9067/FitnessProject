@@ -1,0 +1,95 @@
+/* ========================
+   1. Global Resets and Body
+   ======================== */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Light, soft background */
+    img src;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ========================
+   2. Header and Navigation
+   ======================== */
+header {
+    background-color: #0bde91; /* Darker, professional header background */
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.5em;
+}
+
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 5px 10px;
+    font-weight: bold;
+    transition: background-color 0.3s, border-radius 0.3s;
+    border-bottom: 2px solid transparent; /* For visual effect */
+}
+
+nav a:hover {
+    background-color: #34495e;
+    border-radius: 4px;
+    border-bottom: 2px solid #e60000; /* Subtle hover highlight */
+}
+
+/* ========================
+   3. Main Content Area
+   ======================== */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 60vh; /* Ensures minimum height for content */
+}
+
+/* Base styling for page headings */
+h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* ========================
+   4. Footer
+   ======================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #ecf0f1; /* Light gray footer background */
+    color: #7f8c8d;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+/* ========================
+   5. Image Styling (New Section) 📸
+   ======================== */
+
+.image-container {
+    /* To control the width of the container holding the image */
+    max-width: 900px;
+    margin: 20px auto; /* Centers the container */
+    overflow: hidden; /* Clears floats if any and helps with borders */
+    border-radius: 8px; /* Soft edges for the container */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.responsive-img {
+    /* Ensures the image is responsive and doesn't overflow its container */
+    max-width: 100%; 
+    height: auto; /* Maintains aspect ratio */
+    display: block; /* Removes any extra space below the image */

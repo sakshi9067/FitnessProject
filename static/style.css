@@ -1,0 +1,71 @@
+/* 1. Page Container (Centralizes the content) */
+.form-container {
+    max-width: 550px; /* Form ki width */
+    margin: 40px auto; /* Center the box */
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px; /* Smooth corners */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Attractive, deep shadow */
+    border-left: 8px solid #E60000; /* Red accent on the side */
+}
+
+/* 2. Heading Style */
+.form-container h2 {
+    text-align: center;
+    color: #2c3e50; /* Darker, modern text color */
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+/* 3. Form Group Alignment */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600; /* Slightly bolder */
+    color: #34495e;
+}
+
+/* 4. Input Fields (Making them look clean and big) */
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 14px; /* Bigger padding */
+    border: 1px solid #bdc3c7; /* Subtle border color */
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #E60000; /* Focus color */
+    box-shadow: 0 0 5px rgba(230, 0, 0, 0.4); /* Light glow effect */
+    outline: none;
+}
+
+/* 5. Submit Button (Attractive Button) */
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    background-color: #E60000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-button:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+  

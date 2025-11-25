@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard – Fitness Tracker</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/progressbar.js/1.0.1/progressbar.min.js"></script>
+
+    <style>
+      body {
+        background: #294c7a;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        display: flex;
+        justify-content: flex-end;
+        padding: 20px;
+        background-color: #294c7a;
+      }
+      .navbar a {
+        color: white;
+        margin-left: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .title {
+        text-align: center;
+        color: white;
+        font-size: 40px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      /* DASHBOARD WRAPPER */
+      .dash-container {
+        width: 80%;
+        margin: 0 auto;
+        padding: 30px;
+        background: #1c3458;
+        border-radius: 25px;
+        box-shadow: 0px 0px 20px #1b2e4a;
+        color: white;
+        margin-top: 30px;
+      }
+
+      /* ANIMATED CARDS */
+      .cards {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+      .card {
+        width: 30%;
+        background: #f0f0f0;
+        padding: 25px;
+        color: #123456;
+        font-size: 22px;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0px 3px 12px black;
+        transform: scale(0.9);
+        animation: pop 0.6s ease forwards;
+      }
+
+      @keyframes pop {
+        to {
+          transform: scale(1);
+        }
+      }
+
+      .card span {
+        display: block;
+        font-size: 38px;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #0e71eb;
+      }
+
+      /* CHART SECTION */
+      .chart-box {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0px 3px 12px black;
+        margin-bottom: 40px;
+      }
+
+      /* TABLE */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        color: black;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 3px 12px black;
+      }
+      th {
+        background: #0e71eb;
+        color: white;
+        padding: 12px;
+      }
+      td {
+        padding: 10px;
+        text-align: center;
+      }
+      tr:nth-child(even) {
+        background-color: #f1f1f1;
+      }
+      tr:hover {
+        background-color: #ddd;
+      }
+
+      .ring-container {
+        width: 200px;
+        height: 200px;
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <a href="/">Home</a>
+      <a href="/add">Log Workout</a>
+      <a href="/stats">Stats</a>
+      <a href="/dashboard"><u>Dashboard</u></a>
+    </div>
+
+    <h1 class="title">📊 Dashboard Overview</h1>
+
+    <div class="dash-container">
+      <!-- TOP CARDS -->
+      <div class="cards">
+        <div class="card">
+          Total Workouts <span>{{ totals.total_workouts or 0 }}</span>
+        </div>
+        <div class="card">
+          Total Minutes <span>{{ totals.total_minutes or 0 }}</span>
+        </div>
+        <div class="card">
+          Total Calories <span>{{ totals.total_calories or 0 }}</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS RINGS -->
+      <h2 style="text-align: center">Your Progress Rings</h2>
+      <div
+        style="
+          display: flex;
+          justify-content: space-around;
+          margin-bottom: 40px;
+          flex-wrap: wrap;
+        "
+      >
+        <div class="ring-container" id="ring1"></div>
+        <div class="ring-container" id="ring2"></div>
+        <div class="ring-container" id="ring3"></div>
+      </div>
+
+      <!-- CHART SECTION -->
+      <div class="chart-box">
+        <h3 style="text-align: center; color: black">Weekly Activity Chart</h3>
+        <canvas id="weekChart" height="120"></canvas>
+      </div>
+
+      <h2 style="text-align: center; margin-bottom: 15px">Recent Workouts</h2>
+
+      <!-- TABLE -->
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Activity</th>
+          <th>Duration</th>
+          <th>Calories</th>
+          <th>Notes</th>
+        </tr>
+        {% for w in recent %}
+        <tr>
+          <td>{{ w.date }}</td>
+          <td>{{ w.activity }}</td>
+          <td>{{ w.duration }}</td>
+          <td>{{ w.calories }}</td>
+          <td>{{ w.notes }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <script>
+      // Progress Rings
+      function makeRing(id, value, color) {
+        var bar = new ProgressBar.Circle(id, {
+          strokeWidth: 8,
+          color: color,
+          trailColor: "#eee",
+          trailWidth: 4,
+          duration: 1400,
+        });
+        bar.animate(value);
+      }
+
+      makeRing("#ring1", 0.7, "#0e71eb"); // Workout Goal
+      makeRing("#ring2", 0.5, "#ff9800"); // Minutes Goal
+      makeRing("#ring3", 0.9, "#4caf50"); // Calories Goal
+
+      // Weekly Activity Chart
+      let weekChart = new Chart(document.getElementById("weekChart"), {
+        type: "bar",
+        data: {
+          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          datasets: [
+            {
+              label: "Minutes",
+              data: [30, 40, 20, 50, 60, 45, 30],
+            },
+          ],
+        },
+      });
+    </script>
+  </body>
+</html>
